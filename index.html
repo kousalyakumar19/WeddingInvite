@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kousalya &amp; Aravind — Wedding Invitation (A❤️K)</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Poppins, Noto Serif Tamil, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    try {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              maroon: {
+                DEFAULT: '#5C0F1E',
+                dark: '#4A0B18',
+                light: '#7A1A2D'
+              },
+              gold: {
+                DEFAULT: '#D4AF37',
+                antique: '#C9A24B',
+                light: '#E9D18A',
+                dark: '#9E7B28'
+              },
+              peacock: {
+                DEFAULT: '#0F5C6E',
+                light: '#1B7A90'
+              },
+              ivory: {
+                DEFAULT: '#FAF5EA',
+                soft: '#F3EBDA',
+                card: '#FFFDF7'
+              },
+              plum: {
+                700: '#5e2346'
+              }
+            },
+            fontFamily: {
+              cinzel: ['"Cinzel"', 'serif'],
+              cormorant: ['"Cormorant Garamond"', 'serif'],
+              greatvibes: ['"Great Vibes"', 'cursive'],
+              poppins: ['Poppins', 'sans-serif'],
+              tamilSerif: ['"Noto Serif Tamil"', 'serif'],
+              tamilSans: ['"Noto Sans Tamil"', 'sans-serif']
+            }
+          }
+        }
+      };
+    } catch (err) {
+      // Fallback safely if tailwind global is unavailable
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: #FAF5EA;
+      color: #5C0F1E;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Strict two-language toggle (no 'Both' mode) */
+    html[data-lang="en"] .ta {
+      display: none !important;
+    }
+    html[data-lang="ta"] .en {
+      display: none !important;
+    }
+
+    .ta {
+      line-height: 1.85;
+    }
+
+    #page-content {
+      transition: opacity 0.28s ease;
+    }
+    #page-content.lang-fading {
+      opacity: 0;
+    }
+
+    .royal-pattern {
+      background-color: #FAF5EA;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(15, 92, 110, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .ornate-border {
+      border: 1.5px solid rgba(201, 162, 75, 0.78);
+      box-shadow:
+        0 0 0 4px rgba(255, 253, 247, 0.96),
+        0 0 0 5.5px rgba(15, 92, 110, 0.26),
+        0 14px 32px rgba(74, 11, 24, 0.09);
+    }
+
+    /* Envelope intro overlay */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: radial-gradient(circle at top, #721629 0%, #4A0B18 65%, #32060F 100%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #intro-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 1.5rem;
+      padding: 2.25rem 1.75rem;
+      text-align: center;
+      background: linear-gradient(160deg, #6E1426 0%, #4A0B18 100%);
+      border: 2px solid #D4AF37;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 5px rgba(212, 175, 55, 0.18),
+        inset 0 0 0 7px rgba(15, 92, 110, 0.35);
+      transition: transform 0.45s ease;
+    }
+    #intro-overlay.opening .envelope-card {
+      transform: scale(1.05) translateY(-14px);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 8px 20px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0), 0 8px 20px rgba(0, 0, 0, 0.35); }
+    }
+    .wax-seal {
+      animation: sealPulse 2.4s infinite;
+    }
+
+    /* Petals canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+    #petals-canvas.paused {
+      display: none;
+    }
+
+    /* Floating action buttons */
+    .fab-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #4A0B18;
+      color: #E9D18A;
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .fab-btn:hover {
+      transform: translateY(-2px);
+      background: #5C0F1E;
+    }
+    .fab-btn.active {
+      background: #C9A24B;
+      color: #3B0812;
+    }
+
+    /* Toast notification */
+    #toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%, 24px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Falling Jasmine & Marigold Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden YouTube Audio Container -->
+  <div id="yt-player-wrap" class="sr-only" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Envelope Reveal Intro Screen -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-card">
+      <div class="flex justify-center mb-4">
+        <div class="inline-flex rounded-full p-1 bg-maroon-dark/90 border border-gold/50">
+          <button type="button" data-lang-choice="en" class="lang-btn px-3 py-1 rounded-full text-xs font-medium text-gold-light">English</button>
+          <button type="button" data-lang-choice="ta" class="lang-btn px-3 py-1 rounded-full text-xs font-medium text-gold-light font-tamilSans">தமிழ்</button>
+        </div>
+      </div>
+
+      <p class="text-gold-light text-lg tracking-widest mb-1">௳</p>
+      <p class="en font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold-light/90 mb-4">
+        || KEELA ERAL SHRI KAMATCHI AMMAN THUNAI ||
+      </p>
+      <p class="ta font-tamilSerif text-xs text-gold-light/95 mb-4">
+        || கீழஈரால் ஸ்ரீ காமாட்சி அம்மன் துணை ||
+      </p>
+
+      <div class="wax-seal w-24 h-24 mx-auto my-4 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark text-maroon-dark border-2 border-ivory/70 flex items-center justify-center font-cinzel font-bold text-xl tracking-tight select-none">
+        A&#10084;&#65039;K
+      </div>
+
+      <h2 class="en font-cinzel text-2xl text-ivory font-bold mt-3">Kousalya &amp; Aravind</h2>
+      <h2 class="ta font-tamilSerif text-2xl text-ivory font-bold mt-3">கௌசல்யா &amp; அரவிந்த்</h2>
+      <p class="en font-cormorant italic text-gold-light text-base mt-1">Jan 19 &amp; Jan 20, 2027 &bull; Chennai</p>
+      <p class="ta font-tamilSans text-gold-light text-sm mt-1">ஜனவரி 19 &amp; 20, 2027 &bull; சென்னை</p>
+
+      <button id="open-invite-btn" type="button" class="mt-6 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-gold-antique to-gold-light text-maroon-dark font-semibold text-sm shadow-lg hover:brightness-105 transition">
+        <span class="en">Tap to Open Invitation</span>
+        <span class="ta font-tamilSans">அழைப்பிதழைத் திறக்க தட்டவும்</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Page Content -->
+  <div id="page-content">
+    <!-- Sticky Header (3-Column Grid) -->
+    <header class="sticky top-0 z-40 w-full bg-ivory/95 backdrop-blur-md border-b border-gold/50 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-3 items-center gap-2">
+        <!-- Left Monogram -->
+        <div class="flex items-center justify-start">
+          <a href="#home" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-maroon text-gold-light border border-gold/60 font-cinzel font-bold text-sm sm:text-base whitespace-nowrap shadow-sm hover:bg-maroon-light transition" aria-label="A❤️K Home">
+            A&#10084;&#65039;K
+          </a>
+        </div>
+
+        <!-- Center Two-Language Switcher -->
+        <div class="flex items-center justify-center">
+          <div class="inline-flex items-center rounded-full p-1 bg-ivory-soft border border-gold/60" role="group" aria-label="Language Switcher">
+            <button type="button" data-lang-choice="en" class="lang-btn px-3 py-1 rounded-full text-xs font-semibold transition">English</button>
+            <button type="button" data-lang-choice="ta" class="lang-btn px-3 py-1 rounded-full text-xs font-semibold font-tamilSans transition">தமிழ்</button>
+          </div>
+        </div>
+
+        <!-- Right Nav Links -->
+        <nav class="flex items-center justify-end gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-maroon">
+          <a href="#events" class="hover:text-peacock transition whitespace-nowrap">
+            <span class="en">Celebrations</span>
+            <span class="ta font-tamilSans">விழாக்கள்</span>
+          </a>
+          <a href="#venue" class="hover:text-peacock transition whitespace-nowrap">
+            <span class="en">Venue</span>
+            <span class="ta font-tamilSans">இடம்</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="royal-pattern py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-gold-dark text-2xl sm:text-3xl leading-none mb-2" aria-hidden="true">௳</p>
+
+        <p class="en font-cinzel text-xs sm:text-sm font-bold tracking-[0.2em] text-peacock uppercase">
+          || KEELA ERAL SHRI KAMATCHI AMMAN THUNAI ||
+        </p>
+        <p class="ta font-tamilSerif text-sm sm:text-base font-semibold text-peacock">
+          || கீழஈரால் ஸ்ரீ காமாட்சி அம்மன் துணை ||
+        </p>
+
+        <!-- Thirukkural 45 Box (bg-plum-700/80) -->
+        <div class="mt-4 mb-5 px-5 py-4 rounded-2xl bg-plum-700/80 border border-gold/55 max-w-xl mx-auto shadow-md">
+          <p class="en font-cormorant italic text-base sm:text-lg text-ivory leading-relaxed">
+            &ldquo;If love and virtue dwell within a home,<br />
+            That is its grace and its true reward.&rdquo;
+          </p>
+          <p class="ta font-tamilSerif text-sm sm:text-base text-ivory font-medium leading-relaxed">
+            அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை<br />
+            பண்பும் பயனும் அது.
+          </p>
+        </div>
+
+        <p class="en font-cormorant italic text-lg sm:text-xl text-maroon/90">
+          With the blessings of the Almighty &amp; Elders
+        </p>
+        <p class="ta font-tamilSerif text-base sm:text-lg text-maroon/90">
+          இறையருளாலும் பெரியோர்களின் ஆசியுடனும்
+        </p>
+
+        <!-- Invitation Prose -->
+        <div class="mt-4 mb-7 max-w-2xl mx-auto rounded-2xl bg-ivory-card/90 border border-gold/45 px-5 py-4 shadow-sm">
+          <p class="en font-cormorant text-base sm:text-lg text-maroon leading-relaxed">
+            A sweet moment where two hearts unite… A sacred day where two families become one by bond…
+            We warmly invite you to grace our wedding celebration with your loving presence and bless the couple!
+          </p>
+          <p class="ta font-tamilSerif text-sm sm:text-base text-maroon leading-loose">
+            இரு மனங்கள் இணையும் இனிய தருணம்…<br />
+            இரு குடும்பங்கள் உறவால் ஒன்றிணையும் உன்னத நாள்…<br />
+            அன்பும் மகிழ்ச்சியும் நிறைந்த எங்கள் திருமண விழாவில், தங்களின் அன்பான வருகையால் சிறப்பித்து, மணமக்களை வாழ்த்தி ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்!
+          </p>
+        </div>
+
+        <!-- Bride -->
+        <div class="mb-3">
+          <h1 class="en font-cinzel text-3xl sm:text-5xl md:text-6xl font-bold text-maroon tracking-wide leading-tight">
+            KOUSALYA SELVAKUMAR
+          </h1>
+          <h1 class="ta font-tamilSerif text-3xl sm:text-4xl md:text-5xl font-bold text-maroon leading-snug">
+            கௌசல்யா செல்வகுமார்
+          </h1>
+          <p class="en text-xs sm:text-sm text-maroon/80 mt-1.5 font-medium">
+            Daughter of <span class="text-peacock font-semibold">Valarmathi &amp; Selvakumar</span>
+          </p>
+          <p class="ta font-tamilSans text-xs sm:text-sm text-maroon/85 mt-1.5">
+            திருமதி. வளர்மதி &amp; திரு. செல்வகுமார் அவர்களின் மகள்
+          </p>
+        </div>
+
+        <div class="my-2 sm:my-3">
+          <span class="font-greatvibes text-4xl sm:text-5xl text-gold-dark">&amp;</span>
+        </div>
+
+        <!-- Groom -->
+        <div class="mb-8">
+          <h1 class="en font-cinzel text-3xl sm:text-5xl md:text-6xl font-bold text-maroon tracking-wide leading-tight">
+            ARAVIND KARTHIKEYAN
+          </h1>
+          <h1 class="ta font-tamilSerif text-3xl sm:text-4xl md:text-5xl font-bold text-maroon leading-snug">
+            அரவிந்த் கார்த்திகேயன்
+          </h1>
+          <p class="en text-xs sm:text-sm text-maroon/80 mt-1.5 font-medium">
+            Son of <span class="text-peacock font-semibold">Latha &amp; Karthikeyan</span>
+          </p>
+          <p class="ta font-tamilSans text-xs sm:text-sm text-maroon/85 mt-1.5">
+            திருமதி. லதா &amp; திரு. கார்த்திகேயன் அவர்களின் மகன்
+          </p>
+        </div>
+
+        <!-- Dual Live Countdowns (Reception & Muhurtham) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-8">
+          <!-- Reception Countdown -->
+          <div class="ornate-border rounded-2xl bg-ivory-card/95 p-5">
+            <p class="en font-cinzel uppercase tracking-[0.16em] text-xs font-bold text-peacock mb-1">
+              Reception Countdown &bull; Jan 19, 6:00 PM
+            </p>
+            <p class="ta font-tamilSans text-xs font-semibold text-peacock mb-3">
+              வரவேற்பு கவுண்ட்டவுன் &bull; ஜன 19, மாலை 6:00
+            </p>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="rec-days" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Days</span><span class="ta font-tamilSans">நாட்கள்</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="rec-hours" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Hours</span><span class="ta font-tamilSans">மணி</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="rec-mins" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Mins</span><span class="ta font-tamilSans">நிமிடம்</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="rec-secs" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Secs</span><span class="ta font-tamilSans">வினாடி</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Muhurtham Countdown -->
+          <div class="ornate-border rounded-2xl bg-ivory-card/95 p-5">
+            <p class="en font-cinzel uppercase tracking-[0.16em] text-xs font-bold text-peacock mb-1">
+              Muhurtham Countdown &bull; Jan 20, 9:00 AM
+            </p>
+            <p class="ta font-tamilSans text-xs font-semibold text-peacock mb-3">
+              முகூர்த்த கவுண்ட்டவுன் &bull; ஜன 20, காலை 9:00
+            </p>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="muh-days" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Days</span><span class="ta font-tamilSans">நாட்கள்</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="muh-hours" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Hours</span><span class="ta font-tamilSans">மணி</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="muh-mins" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Mins</span><span class="ta font-tamilSans">நிமிடம்</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-ivory-soft border border-gold/50 py-2.5 px-1">
+                <div id="muh-secs" class="font-cinzel text-xl sm:text-2xl font-bold text-maroon">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-maroon/70">
+                  <span class="en">Secs</span><span class="ta font-tamilSans">வினாடி</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shower Blessings CTA & Counter -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="bless-btn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-maroon text-gold-light border border-gold/60 font-semibold text-sm shadow-md hover:bg-maroon-light transition cursor-pointer">
+            <span aria-hidden="true">🌼</span>
+            <span class="en">Shower Blessings</span>
+            <span class="ta font-tamilSans">பூக்கள் தூவுங்கள்</span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory-card border border-gold/60 text-xs sm:text-sm font-semibold text-maroon shadow-sm">
+            <span>✨</span>
+            <span class="en">Blessings:</span>
+            <span class="ta font-tamilSans">ஆசிகள்:</span>
+            <span id="bless-count" class="font-cinzel text-peacock font-bold">0</span>
+          </div>
+
+          <a href="#venue" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ivory-card text-maroon border border-gold/70 font-semibold text-sm hover:bg-ivory-soft transition">
+            <span aria-hidden="true">📍</span>
+            <span class="en">Venue &amp; Map</span>
+            <span class="ta font-tamilSans">இடம் &amp; வரைபடம்</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kuruntokai 40 Quote Banner (bg-plum-700/80) -->
+    <section id="quote" class="py-12 sm:py-16 px-4 sm:px-6 bg-ivory-soft border-y border-gold/40">
+      <div class="max-w-2xl mx-auto text-center rounded-2xl bg-plum-700/80 border border-gold/55 p-8 sm:p-10 shadow-lg">
+        <div class="text-gold-light text-2xl leading-none mb-3" aria-hidden="true">❝</div>
+
+        <blockquote class="ta font-tamilSerif text-lg sm:text-2xl text-ivory font-medium">
+          செம்புலப் பெயல்நீர் போல<br />
+          அன்புடை நெஞ்சம் தாங்கலந் தனவே...
+        </blockquote>
+        <p class="ta font-tamilSans text-xs sm:text-sm text-gold-light font-semibold mt-4">
+          &mdash; குறுந்தொகை 40
+        </p>
+
+        <blockquote class="en font-cormorant italic text-2xl sm:text-3xl text-ivory leading-snug">
+          &ldquo;Like rainwater falling on red earth,<br />
+          Our loving hearts have mingled together as one...&rdquo;
+        </blockquote>
+        <p class="en font-cinzel uppercase tracking-[0.2em] text-xs text-gold-light font-semibold mt-4">
+          &mdash; Kuruntokai 40
+        </p>
+      </div>
+    </section>
+
+    <!-- Our Celebrations (Equal-Height 2-Column Grid) -->
+    <section id="events" class="py-16 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <p class="text-peacock text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] mb-2">
+            <span class="en">Save The Dates</span>
+            <span class="ta font-tamilSans normal-case tracking-normal">தேதிகளைக் குறித்துக் கொள்ளுங்கள்</span>
+          </p>
+          <h2 class="en font-cinzel text-3xl sm:text-5xl font-bold text-maroon">Our Celebrations</h2>
+          <h2 class="ta font-tamilSerif text-3xl sm:text-4xl font-bold text-maroon">எங்கள் விழாக்கள்</h2>
+          <div class="flex items-center justify-center gap-2 mt-4">
+            <span class="h-px w-10 bg-gold"></span>
+            <span class="text-peacock text-sm" aria-hidden="true">🦚</span>
+            <span class="h-px w-10 bg-gold"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <!-- Reception Card -->
+          <div class="ornate-border rounded-2xl bg-ivory-card p-8 text-center flex flex-col justify-between h-full">
+            <div>
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-peacock/10 border border-gold/60 flex items-center justify-center text-peacock text-2xl" aria-hidden="true">
+                🪔
+              </div>
+              <h3 class="en font-cinzel text-2xl sm:text-3xl font-bold text-maroon">Reception</h3>
+              <h3 class="ta font-tamilSerif text-2xl sm:text-3xl font-bold text-maroon">வரவேற்பு</h3>
+              <div class="h-px w-14 bg-gold mx-auto my-4"></div>
+
+              <p class="en font-semibold text-base sm:text-lg text-maroon-light">Tuesday, January 19, 2027</p>
+              <p class="ta font-tamilSerif font-semibold text-base sm:text-lg text-maroon-light">செவ்வாய்க்கிழமை, ஜனவரி 19, 2027</p>
+
+              <p class="en text-sm text-maroon/80 mt-2">From 6:00 PM onwards</p>
+              <p class="ta font-tamilSans text-sm text-maroon/80 mt-2">மாலை 6:00 மணி முதல்</p>
+
+              <p class="en font-cinzel text-lg sm:text-xl font-bold text-maroon mt-5">DV White Palace</p>
+              <p class="ta font-tamilSerif text-lg font-bold text-maroon mt-5">டிவி ஒயிட் பேலஸ்</p>
+              <p class="en text-xs text-maroon/75 mt-1">Kadirvedu / Kolathur, Chennai</p>
+              <p class="ta font-tamilSans text-xs text-maroon/75 mt-1">கதிர்வேடு / கொளத்தூர், சென்னை</p>
+            </div>
+
+            <div class="mt-8">
+              <a target="_blank" rel="noopener noreferrer"
+                 href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Kousalya+%26+Aravind+Wedding+Reception&dates=20270119T123000Z/20270119T163000Z&details=Join+us+for+the+Wedding+Reception+of+Kousalya+Selvakumar+%26+Aravind+Karthikeyan.&location=DV+White+Palace,+Perambur+Red+Hills+High+Rd,+Kadirvedu,+Kolathur,+Chennai,+Tamil+Nadu+600099"
+                 class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-maroon text-gold-light border border-gold/50 text-xs font-medium uppercase tracking-wider hover:bg-maroon-light transition">
+                <span aria-hidden="true">📅</span>
+                <span class="en">Add to Google Calendar</span>
+                <span class="ta font-tamilSans normal-case tracking-normal">கூகுள் நாட்காட்டியில் சேர்க்க</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Wedding / Muhurtham Card -->
+          <div class="ornate-border rounded-2xl bg-ivory-card p-8 text-center flex flex-col justify-between h-full">
+            <div>
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-peacock/10 border border-gold/60 flex items-center justify-center text-peacock text-2xl" aria-hidden="true">
+                💍
+              </div>
+              <h3 class="en font-cinzel text-2xl sm:text-3xl font-bold text-maroon">Wedding / Muhurtham</h3>
+              <h3 class="ta font-tamilSerif text-2xl sm:text-3xl font-bold text-maroon">திருமணம் / முகூர்த்தம்</h3>
+              <div class="h-px w-14 bg-gold mx-auto my-4"></div>
+
+              <p class="en font-semibold text-base sm:text-lg text-maroon-light">Wednesday, January 20, 2027</p>
+              <p class="ta font-tamilSerif font-semibold text-base sm:text-lg text-maroon-light">புதன்கிழமை, ஜனவரி 20, 2027</p>
+
+              <p class="en text-sm text-maroon/80 mt-2">Muhurtham: 9:00 AM &ndash; 10:30 AM</p>
+              <p class="ta font-tamilSans text-sm text-maroon/80 mt-2">முகூர்த்தம்: காலை 9:00 &ndash; 10:30 மணி</p>
+
+              <p class="en font-cinzel text-lg sm:text-xl font-bold text-maroon mt-5">DV White Palace</p>
+              <p class="ta font-tamilSerif text-lg font-bold text-maroon mt-5">டிவி ஒயிட் பேலஸ்</p>
+              <p class="en text-xs text-maroon/75 mt-1">Kadirvedu / Kolathur, Chennai</p>
+              <p class="ta font-tamilSans text-xs text-maroon/75 mt-1">கதிர்வேடு / கொளத்தூர், சென்னை</p>
+            </div>
+
+            <div class="mt-8">
+              <a target="_blank" rel="noopener noreferrer"
+                 href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Kousalya+%26+Aravind+Wedding+Muhurtham&dates=20270120T033000Z/20270120T050000Z&details=Join+us+for+the+Wedding+Muhurtham+of+Kousalya+Selvakumar+%26+Aravind+Karthikeyan.&location=DV+White+Palace,+Perambur+Red+Hills+High+Rd,+Kadirvedu,+Kolathur,+Chennai,+Tamil+Nadu+600099"
+                 class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-maroon text-gold-light border border-gold/50 text-xs font-medium uppercase tracking-wider hover:bg-maroon-light transition">
+                <span aria-hidden="true">📅</span>
+                <span class="en">Add to Google Calendar</span>
+                <span class="ta font-tamilSans normal-case tracking-normal">கூகுள் நாட்காட்டியில் சேர்க்க</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue & Map Section -->
+    <section id="venue" class="py-16 sm:py-20 px-4 sm:px-6 bg-ivory-soft border-t border-gold/40">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-peacock text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] mb-2">
+            <span class="en">Location &amp; Directions</span>
+            <span class="ta font-tamilSans normal-case tracking-normal">இடம் &amp; வழித்தடம்</span>
+          </p>
+          <h2 class="en font-cinzel text-3xl sm:text-5xl font-bold text-maroon">DV White Palace</h2>
+          <h2 class="ta font-tamilSerif text-3xl sm:text-4xl font-bold text-maroon">டிவி ஒயிட் பேலஸ்</h2>
+          <p class="en text-sm sm:text-base text-maroon/85 mt-3 max-w-2xl mx-auto">
+            Perambur Red Hills High Rd (near Vinayagapuram Bus Stand), Sri Lakshmi Nagar, Kadirvedu / Kolathur, Chennai, Tamil Nadu 600099
+          </p>
+          <p class="ta font-tamilSans text-sm sm:text-base text-maroon/85 mt-3 max-w-2xl mx-auto">
+            பெரம்பூர் ரெட் ஹில்ஸ் ஹை ரோடு (விநாயகபுரம் பேருந்து நிலையம் அருகில்), ஸ்ரீ லட்சுமி நகர், கதிர்வேடு / கொளத்தூர், சென்னை, தமிழ்நாடு 600099
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <!-- Embedded Google Map -->
+          <div class="ornate-border rounded-2xl overflow-hidden bg-ivory-card min-h-[320px] flex flex-col">
+            <iframe
+              title="DV White Palace Google Map"
+              class="w-full flex-1 min-h-[320px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=DV+White+Palace+Perambur+Red+Hills+High+Rd+Kolathur+Chennai+600099&output=embed">
+            </iframe>
+          </div>
+
+          <!-- Scan QR for Venue Location Card -->
+          <div class="ornate-border rounded-2xl bg-ivory-card p-8 flex flex-col items-center justify-center text-center h-full">
+            <h3 class="en font-cinzel text-xl sm:text-3xl font-bold text-maroon mb-2">
+              Scan QR for Venue Location
+            </h3>
+            <h3 class="ta font-tamilSerif text-xl sm:text-2xl font-bold text-maroon mb-2">
+              வழித்தடத்திற்கு QR-ஐ ஸ்கேன் செய்க
+            </h3>
+            <p class="en text-xs sm:text-sm text-maroon/75 mb-5 max-w-xs">
+              Point your phone camera at the QR code to open Google Maps directions.
+            </p>
+            <p class="ta font-tamilSans text-xs sm:text-sm text-maroon/75 mb-5 max-w-xs">
+              கூகுள் மேப்ஸ் வழித்தடத்தைத் திறக்க QR குறியீட்டை ஸ்கேன் செய்யவும்.
+            </p>
+
+            <div class="p-3 rounded-2xl bg-white border border-gold/60 shadow-sm mb-5">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DDV%2BWhite%2BPalace%2BPerambur%2BRed%2BHills%2BHigh%2BRd%2BKolathur%2BChennai%2B600099"
+                alt="QR code for DV White Palace location"
+                class="w-40 h-40 object-contain"
+                onerror="this.src='https://placehold.co/180x180/FAF5EA/5C0F1E?text=DV+White+Palace';"
+              />
+            </div>
+
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.google.com/maps/search/?api=1&query=DV+White+Palace+Perambur+Red+Hills+High+Rd+Kolathur+Chennai+600099"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-peacock text-ivory text-xs sm:text-sm font-semibold hover:bg-peacock-light transition"
+            >
+              <span aria-hidden="true">🗺️</span>
+              <span class="en">Open in Google Maps</span>
+              <span class="ta font-tamilSans">கூகுள் மேப்ஸில் திறக்க</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-maroon-dark text-ivory py-12 px-4 sm:px-6 border-t-2 border-gold/70 text-center">
+      <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-maroon border border-gold/60 font-cinzel font-bold text-gold-light text-base mb-4">
+          A&#10084;&#65039;K
+        </div>
+
+        <p class="en font-cormorant italic text-lg text-gold-light mb-2">
+          With Best Compliments From
+        </p>
+        <p class="ta font-tamilSerif text-base text-gold-light mb-2">
+          அன்புடன் அழைக்கும் குடும்பத்தினர்
+        </p>
+
+        <p class="en font-cinzel text-sm sm:text-base text-ivory font-semibold">
+          Valarmathi &amp; Selvakumar &bull; Latha &amp; Karthikeyan
+        </p>
+        <p class="ta font-tamilSerif text-sm sm:text-base text-ivory font-semibold">
+          வளர்மதி &amp; செல்வகுமார் &bull; லதா &amp; கார்த்திகேயன்
+        </p>
+
+        <p class="text-xs text-ivory/70 mt-4">
+          <span class="en">Kousalya Selvakumar &amp; Aravind Karthikeyan &bull; January 2027</span>
+          <span class="ta font-tamilSans">கௌசல்யா செல்வகுமார் &amp; அரவிந்த் கார்த்திகேயன் &bull; ஜனவரி 2027</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Controls (Music, Petals, Replay Intro) -->
+  <div class="fixed right-4 bottom-5 z-50 flex flex-col gap-2.5" aria-label="Invitation Controls">
+    <button id="music-fab" type="button" class="fab-btn" title="Toggle Background Music" aria-label="Toggle Background Music">
+      🎵
+    </button>
+    <button id="petals-fab" type="button" class="fab-btn active" title="Toggle Petals" aria-label="Toggle Petals">
+      🌸
+    </button>
+    <button id="replay-fab" type="button" class="fab-btn" title="Replay Envelope Intro" aria-label="Replay Envelope Intro">
+      ✉️
+    </button>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="px-5 py-3 rounded-full bg-maroon-dark text-gold-light border border-gold/70 text-xs sm:text-sm font-medium shadow-2xl" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_LANG_KEY = 'ak_invite_lang';
+      const STORAGE_BLESS_KEY = 'ak_invite_blessings';
+
+      const pageContent = document.getElementById('page-content');
+      const introOverlay = document.getElementById('intro-overlay');
+      const openInviteBtn = document.getElementById('open-invite-btn');
+      const replayFab = document.getElementById('replay-fab');
+      const petalsCanvas = document.getElementById('petals-canvas');
+      const petalsFab = document.getElementById('petals-fab');
+      const musicFab = document.getElementById('music-fab');
+      const blessBtn = document.getElementById('bless-btn');
+      const blessCountEl = document.getElementById('bless-count');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+
+      let toastTimer = null;
+      let ytPlayer = null;
+      let ytReady = false;
+      let isMusicPlaying = false;
+      let petalsActive = true;
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed previews
+        }
+      }
+
+      function showToast(message) {
+        if (!toastBanner || !toastText) return;
+        toastText.textContent = message;
+        toastBanner.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 2800);
+      }
+
+      function syncLangButtons(lang) {
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang-choice') === lang;
+          btn.classList.toggle('bg-maroon', isActive);
+          btn.classList.toggle('text-gold-light', isActive);
+          btn.classList.toggle('text-maroon', !isActive && !btn.closest('#intro-overlay'));
+        });
+      }
+
+      function setLanguage(lang, animate = true) {
+        const nextLang = lang === 'ta' ? 'ta' : 'en';
+        const currentLang = document.documentElement.getAttribute('data-lang');
+        if (currentLang === nextLang && animate) return;
+
+        const apply = () => {
+          document.documentElement.setAttribute('data-lang', nextLang);
+          document.documentElement.setAttribute('lang', nextLang);
+          document.title = nextLang === 'ta'
+            ? 'கௌசல்யா & அரவிந்த் — திருமண அழைப்பிதழ் (A❤️K)'
+            : 'Kousalya & Aravind — Wedding Invitation (A❤️K)';
+          safeSetStorage(STORAGE_LANG_KEY, nextLang);
+          syncLangButtons(nextLang);
+        };
+
+        if (animate && pageContent) {
+          pageContent.classList.add('lang-fading');
+          setTimeout(() => {
+            apply();
+            pageContent.classList.remove('lang-fading');
+          }, 160);
+        } else {
+          apply();
+        }
+      }
+
+      // Initialize saved language
+      const savedLang = safeGetStorage(STORAGE_LANG_KEY);
+      setLanguage(savedLang === 'ta' ? 'ta' : 'en', false);
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-lang-choice');
+          setLanguage(choice, true);
+        });
+      });
+
+      // Countdown timers (IST +05:30)
+      const receptionTarget = new Date('2027-01-19T18:00:00+05:30').getTime();
+      const muhurthamTarget = new Date('2027-01-20T09:00:00+05:30').getTime();
+
+      function updateCountdownPrefix(targetTime, prefix) {
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const pad = (n) => String(n).padStart(2, '0');
+        const dEl = document.getElementById(`${prefix}-days`);
+        const hEl = document.getElementById(`${prefix}-hours`);
+        const mEl = document.getElementById(`${prefix}-mins`);
+        const sEl = document.getElementById(`${prefix}-secs`);
+
+        if (dEl) dEl.textContent = pad(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(mins);
+        if (sEl) sEl.textContent = pad(secs);
+      }
+
+      function tickCountdowns() {
+        updateCountdownPrefix(receptionTarget, 'rec');
+        updateCountdownPrefix(muhurthamTarget, 'muh');
+      }
+      tickCountdowns();
+      setInterval(tickCountdowns, 1000);
+
+      // Blessings counter + petal burst
+      let blessings = parseInt(safeGetStorage(STORAGE_BLESS_KEY) || '0', 10);
+      if (Number.isNaN(blessings) || blessings < 0) blessings = 0;
+      if (blessCountEl) blessCountEl.textContent = String(blessings);
+
+      const petals = [];
+      const petalColors = ['#FFFDF7', '#E9D18A', '#F4A226', '#D4AF37'];
+
+      function spawnBurst(count = 36) {
+        const w = window.innerWidth || 1024;
+        for (let i = 0; i < count; i++) {
+          petals.push({
+            x: Math.random() * w,
+            y: -20 - Math.random() * 140,
+            r: 4 + Math.random() * 5,
+            vy: 1.4 + Math.random() * 2.4,
+            vx: -0.9 + Math.random() * 1.8,
+            angle: Math.random() * Math.PI * 2,
+            spin: -0.04 + Math.random() * 0.08,
+            color: petalColors[i % petalColors.length]
+          });
+        }
+      }
+
+      if (blessBtn) {
+        blessBtn.addEventListener('click', () => {
+          blessings += 1;
+          safeSetStorage(STORAGE_BLESS_KEY, String(blessings));
+          if (blessCountEl) blessCountEl.textContent = String(blessings);
+          spawnBurst(45);
+          const isTa = document.documentElement.getAttribute('data-lang') === 'ta';
+          showToast(isTa ? 'உங்கள் அன்பான ஆசிகளுக்கு நன்றி! 🌸' : 'Thank you for showering your blessings! 🌸');
+        });
+      }
+
+      // Falling Jasmine & Marigold Petals Canvas
+      const ctx = petalsCanvas ? petalsCanvas.getContext('2d') : null;
+      function resizeCanvas() {
+        if (!petalsCanvas) return;
+        petalsCanvas.width = window.innerWidth;
+        petalsCanvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      for (let i = 0; i < 24; i++) {
+        petals.push({
+          x: Math.random() * (window.innerWidth || 1024),
+          y: Math.random() * (window.innerHeight || 800),
+          r: 3.5 + Math.random() * 4.5,
+          vy: 0.7 + Math.random() * 1.2,
+          vx: -0.5 + Math.random() * 1,
+          angle: Math.random() * Math.PI * 2,
+          spin: -0.02 + Math.random() * 0.04,
+          color: petalColors[i % petalColors.length]
+        });
+      }
+
+      function animatePetals() {
+        if (ctx && petalsActive && petalsCanvas) {
+          ctx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+          for (let i = petals.length - 1; i >= 0; i--) {
+            const p = petals[i];
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.angle) * 0.4;
+            p.angle += p.spin;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.2, p.r * 0.65, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            if (p.y > petalsCanvas.height + 24) {
+              if (petals.length > 48) {
+                petals.splice(i, 1);
+              } else {
+                p.y = -18;
+                p.x = Math.random() * petalsCanvas.width;
+              }
+            }
+          }
+        }
+        requestAnimationFrame(animatePetals);
+      }
+      requestAnimationFrame(animatePetals);
+
+      if (petalsFab) {
+        petalsFab.addEventListener('click', () => {
+          petalsActive = !petalsActive;
+          petalsFab.classList.toggle('active', petalsActive);
+          if (petalsCanvas) petalsCanvas.classList.toggle('paused', !petalsActive);
+        });
+      }
+
+      // YouTube IFrame API (wrapped safely in try/catch)
+      function initYouTubePlayer() {
+        try {
+          if (!window.YT || !window.YT.Player) return;
+          ytPlayer = new window.YT.Player('yt-player', {
+            height: '0',
+            width: '0',
+            videoId: '-4UfETxc_3U',
+            playerVars: {
+              autoplay: 0,
+              loop: 1,
+              playlist: '-4UfETxc_3U',
+              rel: 0
+            },
+            events: {
+              onReady: () => {
+                ytReady = true;
+              },
+              onError: () => {
+                ytReady = false;
+              }
+            }
+          });
+        } catch (err) {
+          ytReady = false;
+        }
+      }
+
+      window.onYouTubeIframeAPIReady = function () {
+        initYouTubePlayer();
+      };
+
+      try {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        tag.onerror = () => {
+          ytReady = false;
+        };
+        const firstScript = document.getElementsByTagName('script')[0];
+        if (firstScript && firstScript.parentNode) {
+          firstScript.parentNode.insertBefore(tag, firstScript);
+        } else {
+          document.head.appendChild(tag);
+        }
+      } catch (err) {
+        // Ignore script injection errors in restricted sandboxes
+      }
+
+      function toggleMusic(forcePlay = false) {
+        const isTa = document.documentElement.getAttribute('data-lang') === 'ta';
+        try {
+          if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            if (forcePlay || !isMusicPlaying) {
+              ytPlayer.playVideo();
+              isMusicPlaying = true;
+              if (musicFab) musicFab.classList.add('active');
+              showToast(isTa ? 'பின்னணி இசை இயக்கப்படுகிறது 🎵' : 'Playing background song 🎵');
+            } else {
+              ytPlayer.pauseVideo();
+              isMusicPlaying = false;
+              if (musicFab) musicFab.classList.remove('active');
+              showToast(isTa ? 'இசை நிறுத்தப்பட்டது' : 'Background song paused');
+            }
+          } else {
+            showToast(isTa ? 'இசை இந்த உலாவியில் தடுக்கப்பட்டுள்ளது' : 'Audio unavailable in this preview');
+          }
+        } catch (err) {
+          showToast(isTa ? 'இசை இயக்க முடியவில்லை' : 'Unable to start audio');
+        }
+      }
+
+      if (musicFab) {
+        musicFab.addEventListener('click', () => toggleMusic(false));
+      }
+
+      // Envelope open & replay
+      if (openInviteBtn && introOverlay) {
+        openInviteBtn.addEventListener('click', () => {
+          introOverlay.classList.add('opening');
+          setTimeout(() => {
+            introOverlay.classList.add('hidden-overlay');
+            introOverlay.classList.remove('opening');
+          }, 260);
+          spawnBurst(32);
+          toggleMusic(true);
+        });
+      }
+
+      if (replayFab && introOverlay) {
+        replayFab.addEventListener('click', () => {
+          introOverlay.classList.remove('hidden-overlay');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
